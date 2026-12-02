@@ -1,0 +1,22 @@
+{
+  "node": "n8n-nodes-gemini-enterprise.geminiEnterprise",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["AI"],
+  "subcategories": {
+    "AI": ["Agents", "Miscellaneous", "Root Nodes"]
+  },
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://cloud.google.com/gemini/enterprise/docs"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://cloud.google.com/gemini/enterprise/docs"
+      }
+    ]
+  },
+  "alias": ["Gemini Enterprise", "Agentspace", "Discovery Engine", "Deep Research", "Video", "Image"]
+}

@@ -1,0 +1,20 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Secrets & credentials
+.env
+.env.*
+*-key.json
+*service-account*.json
+*.pem
+*.key
+
+# Logs & coverage
+*.log
+coverage/
+
+# Editor settings
+.vscode/
+.idea/
