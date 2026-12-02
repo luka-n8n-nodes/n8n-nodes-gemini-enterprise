@@ -1,5 +1,5 @@
 {
-  "name": "n8n-nodes-gemini-enterprise",
+  "name": "@luka-cat-mimi/n8n-nodes-gemini-enterprise",
   "version": "0.1.0",
   "description": "n8n community node for Google Gemini Enterprise (Discovery Engine streamAssist, Image & Video Generation, Deep Research, and No-code Agents)",
   "keywords": [
@@ -12,6 +12,22 @@
     "deep-research"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "homepage": "https://github.com/luka-n8n-nodes/n8n-nodes-gemini-enterprise#readme",
+  "author": {
+    "name": "domi-lucky",
+    "email": "dengxiaomei714@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luka-n8n-nodes/n8n-nodes-gemini-enterprise.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
   "main": "index.js",
   "scripts": {
     "build": "tsc && node scripts/copy-assets.mjs",
@@ -37,7 +53,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "n8n-workflow": "file:../n8n/packages/workflow",
+    "n8n-workflow": "*",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
   }

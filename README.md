@@ -4,7 +4,7 @@
 
 Connect **Google Gemini Enterprise** (Discovery Engine `streamAssist` API) in n8n to automate enterprise Q&A, custom no-code agents, Deep Research, image generation, and video generation. Also supports `usableAsTool` for n8n AI Agent workflows.
 
-Package name: `n8n-nodes-gemini-enterprise`. This is a community node package for self-hosted n8n.
+Package name: `@luka-cat-mimi/n8n-nodes-gemini-enterprise`. This is a community node package for self-hosted n8n.
 
 [What it can do](#use-cases) · [Credentials](#credentials) · [Getting started](#start) · [Features](#features) · [Resources & Operations](#resources) · [Notes](#notes) · [Development](#development)
 
@@ -36,7 +36,7 @@ Both credentials automatically send the `x-goog-user-project` header and route r
 
 ## Getting started
 
-1. **Install the node package**: In self-hosted n8n, install `n8n-nodes-gemini-enterprise` via `Settings → Community nodes → Install`, or link the built package locally.
+1. **Install the node package**: In self-hosted n8n, install `@luka-cat-mimi/n8n-nodes-gemini-enterprise` via `Settings → Community nodes → Install`, or link the built package locally.
 2. **Create a credential**: Choose **OAuth2** or **Service Account**, fill in your Google Cloud `Project ID`, `Location` (`global`, `us`, or `eu`), and Gemini Enterprise `App / Engine ID`, then verify the connection.
 3. **Run your first workflow**: Add the **Gemini Enterprise** node, select `Assistant and Chat` → `Ask / Chat`, enter a prompt, and execute.
 

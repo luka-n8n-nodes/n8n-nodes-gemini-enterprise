@@ -4,7 +4,7 @@
 
 在 n8n 中接入 **Google Gemini Enterprise**（Discovery Engine `streamAssist` API），自动化串联企业级问答与搜索、自定义无代码 Agent、深度研究（Deep Research）、图片生成与视频生成，并支持作为 n8n AI Agent 工具节点（`usableAsTool`）使用。
 
-安装包：`n8n-nodes-gemini-enterprise`。这是一个面向自托管 n8n 的社区节点包。
+安装包：`@luka-cat-mimi/n8n-nodes-gemini-enterprise`。这是一个面向自托管 n8n 的社区节点包。
 
 [能做什么](#use-cases) · [凭证配置](#credentials) · [开始使用](#start) · [核心特性](#features) · [功能范围](#resources) · [注意事项](#notes) · [本地开发](#development)
 
@@ -36,7 +36,7 @@
 
 ## 开始使用
 
-1. **安装节点包**：在自托管 n8n 的 `Settings → Community nodes → Install` 中安装 `n8n-nodes-gemini-enterprise`，或在本地构建后链接到 n8n。
+1. **安装节点包**：在自托管 n8n 的 `Settings → Community nodes → Install` 中安装 `@luka-cat-mimi/n8n-nodes-gemini-enterprise`，或在本地构建后链接到 n8n。
 2. **配置凭证**：选择 **OAuth2** 或 **Service Account**，填写 Google Cloud 的 `Project ID`、`Location`（`global` / `us` / `eu`）以及 Gemini Enterprise 的 `App / Engine ID`，点击测试连接确认通过。
 3. **运行首个工作流**：添加 **Gemini Enterprise** 节点，选择 `Assistant and Chat` → `Ask / Chat`，输入提示词即可执行。
 
