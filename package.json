@@ -30,8 +30,14 @@
   },
   "main": "index.js",
   "scripts": {
-    "build": "tsc && node scripts/copy-assets.mjs",
-    "dev": "tsc --watch",
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "format": "prettier credentials nodes --write",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -40,6 +46,7 @@
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,
+    "strict": false,
     "credentials": [
       "dist/credentials/GeminiEnterpriseOAuth2Api.credentials.js",
       "dist/credentials/GeminiEnterpriseServiceAccountApi.credentials.js"
@@ -52,8 +59,12 @@
     "n8n-workflow": "*"
   },
   "devDependencies": {
+    "@n8n/node-cli": "*",
     "@types/node": "^22.0.0",
+    "eslint": "9.39.4",
     "n8n-workflow": "*",
+    "prettier": "3.8.3",
+    "release-it": "20.2.0",
     "typescript": "^6.0.0",
     "vitest": "^3.0.0"
   }
