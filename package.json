@@ -1,6 +1,6 @@
 {
   "name": "@luka-cat-mimi/n8n-nodes-gemini-enterprise",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Google Gemini Enterprise (Discovery Engine streamAssist, Image & Video Generation, Deep Research, and No-code Agents)",
   "keywords": [
     "n8n-community-node-package",
@@ -23,7 +23,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/luka-n8n-nodes/n8n-nodes-gemini-enterprise.git"
+    "url": "git+https://github.com/luka-n8n-nodes/n8n-nodes-gemini-enterprise.git"
   },
   "engines": {
     "node": ">=20.15"
