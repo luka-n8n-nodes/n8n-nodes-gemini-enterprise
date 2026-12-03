@@ -97,3 +97,12 @@ export const timeoutOption: INodeProperties = {
 	},
 	description: 'Request timeout in milliseconds. Leave 0 to use the default timeout.',
 };
+
+export const returnFullResponseOption: INodeProperties = {
+	displayName: 'Return the full response',
+	name: 'returnFullResponse',
+	type: 'boolean',
+	default: false,
+	description:
+		'Whether to return the full response payload (status, session, files, references, etc.) instead of only the primary text/report output',
+};

@@ -134,6 +134,11 @@ export async function executeMediaGeneration(
 		});
 	}
 
+	const returnFullResponse = this.getNodeParameter(
+		'options.returnFullResponse',
+		itemIndex,
+		false,
+	) as boolean;
 	const binaryPropertyOutput =
 		(this.getNodeParameter('options.binaryPropertyOutput', itemIndex, 'data') as string).trim() ||
 		'data';
@@ -177,30 +182,45 @@ export async function executeMediaGeneration(
 		outputFileName: outputFileName || undefined,
 	});
 
+	const warningFields = uploaded.warnings?.length
+		? { warnings: uploaded.warnings, skippedFiles: uploaded.skippedFiles }
+		: {};
+
 	if (mediaItems.length > 0) {
-		if (!uploaded.warnings?.length) {
-			return mediaItems;
+		if (returnFullResponse) {
+			if (!uploaded.warnings?.length) {
+				return mediaItems;
+			}
+			return mediaItems.map((item) => ({
+				...item,
+				json: {
+					...item.json,
+					...warningFields,
+				},
+			}));
 		}
 		return mediaItems.map((item) => ({
 			...item,
 			json: {
-				...item.json,
-				warnings: uploaded.warnings,
-				skippedFiles: uploaded.skippedFiles,
+				text: parsed.text,
+				...warningFields,
 			},
 		}));
 	}
 
 	return [
 		{
-			json: {
-				status: parsed.state || 'SUCCEEDED',
-				...(parsed.session ? { session: parsed.session } : {}),
-				text: parsed.text,
-				...(uploaded.warnings?.length
-					? { warnings: uploaded.warnings, skippedFiles: uploaded.skippedFiles }
-					: {}),
-			},
+			json: returnFullResponse
+				? {
+						status: parsed.state || 'SUCCEEDED',
+						...(parsed.session ? { session: parsed.session } : {}),
+						text: parsed.text,
+						...warningFields,
+					}
+				: {
+						text: parsed.text,
+						...warningFields,
+					},
 			pairedItem: { item: itemIndex },
 		},
 	];

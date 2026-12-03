@@ -281,6 +281,23 @@ describe('GeminiEnterprise Node Operations', () => {
 		const result = await node.execute.call(ctx);
 
 		expect(result[0][0].json).toEqual({
+			text: 'Hello from Gemini Enterprise',
+		});
+
+		const { ctx: fullCtx } = createExecuteContext(
+			{
+				authentication: 'oAuth2',
+				resource: 'chat',
+				operation: 'ask',
+				chatMode: 'default',
+				prompt: 'What is our policy?',
+				'options.timeout': 45_000,
+				'options.returnFullResponse': true,
+			},
+			{ httpRequestWithAuthentication: httpMock },
+		);
+		const fullResult = await node.execute.call(fullCtx);
+		expect(fullResult[0][0].json).toEqual({
 			status: 'SUCCEEDED',
 			session: 'projects/p/sessions/s1',
 			text: 'Hello from Gemini Enterprise',
@@ -478,6 +495,7 @@ describe('GeminiEnterprise Node Operations', () => {
 				returnAs: 'binary',
 				'options.binaryPropertyOutput': 'imageOut',
 				'options.outputFileName': 'studio.png',
+				'options.returnFullResponse': true,
 			},
 			{ httpRequestWithAuthentication: httpMock },
 		);
@@ -545,8 +563,7 @@ describe('GeminiEnterprise Node Operations', () => {
 		expect(result[0][0].binary?.data_1.fileName).toBe('dog.png');
 		expect(result[0][0].binary?.data_2.fileName).toBe('dog_1.png');
 		expect(result[0][0].binary?.data_3.fileName).toBe('dog_2.png');
-		expect(result[0][0].json.text).toBe('3 dogs.');
-		expect(result[0][0].json.files).toHaveLength(3);
+		expect(result[0][0].json).toEqual({ text: '3 dogs.' });
 	});
 
 	it('deduplicates repeated text segments in streamAssist chunks', () => {
@@ -669,8 +686,7 @@ describe('GeminiEnterprise Node Operations', () => {
 		expect(httpMock.mock.calls[1][1].timeout).toBe(1_800_000);
 		expect(result[0][0].binary?.data.fileName).toBe('market-study.md');
 		expect(result[0][0].binary?.data.mimeType).toBe('text/markdown; charset=utf-8');
-		expect(result[0][0].json.session).toBe(sessionPath);
-		expect(result[0][0].json).not.toHaveProperty('thoughts');
+		expect(result[0][0].json).toEqual({ report: 'Final report.' });
 	});
 
 	it('skips unsupported input file types without throwing an error', async () => {
@@ -708,17 +724,17 @@ describe('GeminiEnterprise Node Operations', () => {
 		expect(httpMock).toHaveBeenCalledTimes(1);
 		expect(httpMock.mock.calls[0][1].url).toContain(':streamAssist');
 		expect(httpMock.mock.calls[0][1].body.fileIds).toBeUndefined();
-		expect(result[0][0].json.text).toBe('Answered without zip.');
-		expect(result[0][0].json.warnings).toEqual([
-			'Skipped unsupported file "archive.zip" (application/zip) from field "data".',
-		]);
-		expect(result[0][0].json.skippedFiles).toEqual([
-			{
-				field: 'data',
-				fileName: 'archive.zip',
-				mimeType: 'application/zip',
-				reason: 'Unsupported file type',
-			},
-		]);
+		expect(result[0][0].json).toEqual({
+			text: 'Answered without zip.',
+			warnings: ['Skipped unsupported file "archive.zip" (application/zip) from field "data".'],
+			skippedFiles: [
+				{
+					field: 'data',
+					fileName: 'archive.zip',
+					mimeType: 'application/zip',
+					reason: 'Unsupported file type',
+				},
+			],
+		});
 	});
 });

@@ -9,6 +9,7 @@ import {
 	modelIdOption,
 	outputFileNameOption,
 	promptProperty,
+	returnFullResponseOption,
 	timeoutOption,
 } from '../descriptions';
 
@@ -28,6 +29,7 @@ const properties: INodeProperties[] = [
 			binaryPropertyOutputOption,
 			outputFileNameOption,
 			modelIdOption,
+			returnFullResponseOption,
 			batchingOption,
 			timeoutOption,
 		],

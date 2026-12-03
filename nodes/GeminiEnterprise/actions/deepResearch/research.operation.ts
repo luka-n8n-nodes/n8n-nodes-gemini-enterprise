@@ -18,6 +18,7 @@ import {
 	modelIdOption,
 	outputFileNameOption,
 	promptProperty,
+	returnFullResponseOption,
 	timeoutOption,
 } from '../descriptions';
 
@@ -86,6 +87,7 @@ const properties: INodeProperties[] = [
 			binaryPropertyOutputOption,
 			outputFileNameOption,
 			modelIdOption,
+			returnFullResponseOption,
 			batchingOption,
 			timeoutOption,
 		],
@@ -112,6 +114,11 @@ export async function execute(this: IExecuteFunctions, i: number): Promise<INode
 	const downloadMarkdown = this.getNodeParameter('options.downloadMarkdown', i, false) as boolean;
 	const downloadAttachments = this.getNodeParameter(
 		'options.downloadAttachments',
+		i,
+		false,
+	) as boolean;
+	const returnFullResponse = this.getNodeParameter(
+		'options.returnFullResponse',
 		i,
 		false,
 	) as boolean;
@@ -174,16 +181,22 @@ export async function execute(this: IExecuteFunctions, i: number): Promise<INode
 	const finalReport = parsedStep2.lastText || parsedStep2.text;
 
 	const session = parsedStep2.session || parsedStep1.session;
-	const jsonPayload = {
-		status: parsedStep2.state || 'SUCCEEDED',
-		...(session ? { session } : {}),
-		researchPlan,
-		report: finalReport,
-		references: parsedStep2.references,
-		...(uploaded.warnings?.length
-			? { warnings: uploaded.warnings, skippedFiles: uploaded.skippedFiles }
-			: {}),
-	};
+	const warningFields = uploaded.warnings?.length
+		? { warnings: uploaded.warnings, skippedFiles: uploaded.skippedFiles }
+		: {};
+	const jsonPayload = returnFullResponse
+		? {
+				status: parsedStep2.state || 'SUCCEEDED',
+				...(session ? { session } : {}),
+				researchPlan,
+				report: finalReport,
+				references: parsedStep2.references,
+				...warningFields,
+			}
+		: {
+				report: finalReport,
+				...warningFields,
+			};
 
 	const mdFileName = resolveOutputFileName(
 		outputFileName || undefined,
@@ -227,10 +240,12 @@ export async function execute(this: IExecuteFunctions, i: number): Promise<INode
 				return {
 					...item,
 					binary,
-					json: {
-						...item.json,
-						...jsonPayload,
-					},
+					json: returnFullResponse
+						? {
+								...item.json,
+								...jsonPayload,
+							}
+						: jsonPayload,
 				};
 			});
 		}

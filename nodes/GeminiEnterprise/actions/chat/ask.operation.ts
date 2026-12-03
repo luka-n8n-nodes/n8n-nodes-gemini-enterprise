@@ -13,6 +13,7 @@ import {
 	modelIdOption,
 	outputFileNameOption,
 	promptProperty,
+	returnFullResponseOption,
 	timeoutOption,
 } from '../descriptions';
 
@@ -87,6 +88,7 @@ const properties: INodeProperties[] = [
 			binaryPropertyOutputOption,
 			outputFileNameOption,
 			modelIdOption,
+			returnFullResponseOption,
 			batchingOption,
 			timeoutOption,
 		],
@@ -124,6 +126,11 @@ export async function execute(this: IExecuteFunctions, i: number): Promise<INode
 	}
 
 	const downloadFiles = this.getNodeParameter('options.downloadFiles', i, true) as boolean;
+	const returnFullResponse = this.getNodeParameter(
+		'options.returnFullResponse',
+		i,
+		false,
+	) as boolean;
 	const binaryPropertyOutput =
 		(this.getNodeParameter('options.binaryPropertyOutput', i, 'data') as string).trim() || 'data';
 	const outputFileName = (
@@ -152,6 +159,10 @@ export async function execute(this: IExecuteFunctions, i: number): Promise<INode
 		);
 	}
 
+	const warningFields = uploaded.warnings?.length
+		? { warnings: uploaded.warnings, skippedFiles: uploaded.skippedFiles }
+		: {};
+
 	if (downloadFiles && (parsed.files.length > 0 || parsed.inlineMedia.length > 0)) {
 		const mediaItems = await collectGeneratedMedia.call(this, {
 			itemIndex: i,
@@ -165,30 +176,36 @@ export async function execute(this: IExecuteFunctions, i: number): Promise<INode
 		if (mediaItems.length > 0) {
 			return mediaItems.map((item) => ({
 				...item,
-				json: {
-					...item.json,
-					...(agentId ? { agentId } : {}),
-					references: parsed.references,
-					...(uploaded.warnings?.length
-						? { warnings: uploaded.warnings, skippedFiles: uploaded.skippedFiles }
-						: {}),
-				},
+				json: returnFullResponse
+					? {
+							...item.json,
+							...(agentId ? { agentId } : {}),
+							references: parsed.references,
+							...warningFields,
+						}
+					: {
+							text: parsed.text,
+							...warningFields,
+						},
 			}));
 		}
 	}
 
 	return [
 		{
-			json: {
-				status: parsed.state || 'SUCCEEDED',
-				...(parsed.session ? { session: parsed.session } : {}),
-				...(agentId ? { agentId } : {}),
-				text: parsed.text,
-				references: parsed.references,
-				...(uploaded.warnings?.length
-					? { warnings: uploaded.warnings, skippedFiles: uploaded.skippedFiles }
-					: {}),
-			},
+			json: returnFullResponse
+				? {
+						status: parsed.state || 'SUCCEEDED',
+						...(parsed.session ? { session: parsed.session } : {}),
+						...(agentId ? { agentId } : {}),
+						text: parsed.text,
+						references: parsed.references,
+						...warningFields,
+					}
+				: {
+						text: parsed.text,
+						...warningFields,
+					},
 			pairedItem: { item: i },
 		},
 	];
