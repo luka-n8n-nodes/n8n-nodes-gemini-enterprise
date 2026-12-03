@@ -99,7 +99,7 @@ export const timeoutOption: INodeProperties = {
 };
 
 export const returnFullResponseOption: INodeProperties = {
-	displayName: 'Return the full response',
+	displayName: 'Return the Full Response',
 	name: 'returnFullResponse',
 	type: 'boolean',
 	default: false,

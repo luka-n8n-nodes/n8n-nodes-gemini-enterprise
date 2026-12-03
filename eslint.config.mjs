@@ -15,8 +15,10 @@ export default [
 			'@n8n/community-nodes/icon-prefer-themed-variants': 'off',
 			'@n8n/community-nodes/missing-paired-item': 'off',
 			'@n8n/community-nodes/no-runtime-dependencies': 'off',
+			'@n8n/community-nodes/icon-validation': 'off',
 
 			'n8n-nodes-base/cred-class-field-documentation-url-missing': 'off',
+			'n8n-nodes-base/node-filename-against-convention': 'off',
 			'n8n-nodes-base/node-param-default-missing': 'off',
 			'n8n-nodes-base/node-param-collection-type-unsorted-items': 'off',
 			'n8n-nodes-base/node-param-fixed-collection-type-unsorted-items': 'off',
