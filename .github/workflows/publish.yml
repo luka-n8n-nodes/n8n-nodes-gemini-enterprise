@@ -53,6 +53,9 @@ jobs:
             npm install --ignore-scripts
           fi
 
+      - name: Lint
+        run: npm run lint
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -64,9 +67,7 @@ jobs:
 
       - name: Publish to npm
         run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          fi
-          npm publish --provenance --access public
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
